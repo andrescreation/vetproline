@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+
+# Next.js / Build
+frontend/.next/
+frontend/out/
+frontend/build/
+dist/
+
+# Environment
+.env*
+!.env.example
+
+# Logs & OS
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE & Remote-Injection Countermeasures
+.vscode/
+.idea/
+*.swp
+*.swo

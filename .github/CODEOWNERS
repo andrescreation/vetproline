@@ -1,0 +1,11 @@
+# CODEOWNERS — Locked to Repository Owner
+# Owner: andrescreation1@gmail.com (@andrescreation1)
+
+*                       @andrescreation1
+*.md                    @andrescreation1
+**/*.md                 @andrescreation1
+mandatory.md            @andrescreation1
+.agents/                @andrescreation1
+.github/                @andrescreation1
+scripts/                @andrescreation1
+.safe-install-allowlist @andrescreation1

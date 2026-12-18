@@ -1,0 +1,102 @@
+name: Security Gate & Build Verification
+
+on:
+  pull_request:
+    branches:
+      - main
+      - andre
+  push:
+    branches:
+      - andre
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-build:
+    name: Anti-Injection, Secret Scan & Frontend QA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify mandatory governance files
+        run: |
+          test -f mandatory.md || (echo "ERROR: mandatory.md missing" && exit 1)
+          test -f .github/CODEOWNERS || (echo "ERROR: .github/CODEOWNERS missing" && exit 1)
+
+      - name: Block tracked .vscode/ and .idea/ injections
+        run: |
+          if git ls-files | grep -qE '(^|/)\.(vscode|idea)/'; then
+            echo "ERROR: .vscode/ or .idea/ files are tracked in git!"
+            exit 1
+          fi
+          if [ -f ".vscode/tasks.json" ] || [ -d ".vscode" ]; then
+            echo "ERROR: .vscode directory or tasks.json detected!"
+            exit 1
+          fi
+
+      - name: Scan for obfuscated or malicious JS and shell patterns
+        run: |
+          FILES=$(git ls-files '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' '*.sh')
+          FOUND=0
+          for f in $FILES; do
+            case "$f" in
+              scripts/pre-commit-hook.sh|.github/workflows/security-gate.yml) continue ;;
+            esac
+            if grep -nE '(\beval\s*\(|new\s+Function\s*\(|(\\x[0-9a-fA-F]{2}){4,}|(\\u[0-9a-fA-F]{4}){4,}|(curl|wget)[^|]*\|\s*(ba)?sh)' "$f"; then
+              echo "ERROR: Suspicious obfuscated or remote-execution pattern in $f"
+              FOUND=1
+            fi
+            if grep -nE '(atob\s*\(|Buffer\.from\([^)]*,\s*["'\'']base64["'\'']\))' "$f"; then
+              echo "ERROR: Suspicious base64 decode pattern in $f"
+              FOUND=1
+            fi
+          done
+          if [ "$FOUND" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Scan for leaked secrets and .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -qvE '(^|/)\.env\.example$'; then
+            echo "ERROR: Tracked .env file detected!"
+            exit 1
+          fi
+          FILES=$(git ls-files | grep -vE '^(scripts/pre-commit-hook\.sh|\.github/workflows/security-gate\.yml)$')
+          if echo "$FILES" | xargs -r grep -nE '(sk_live_[0-9a-zA-Z]{16,}|sk_test_[0-9a-zA-Z]{16,}|ghp_[0-9a-zA-Z]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)'; then
+            echo "ERROR: Potential leaked secret or private key detected!"
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Audit package.json lifecycle scripts
+        run: node scripts/audit-lifecycle-scripts.mjs
+
+      - name: Install frontend dependencies (ci --ignore-scripts)
+        working-directory: frontend
+        run: npm ci --ignore-scripts
+
+      - name: Run npm audit (high/critical)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+      - name: Run ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Run TypeScript typecheck
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: Run Next.js production build
+        working-directory: frontend
+        run: npm run build
