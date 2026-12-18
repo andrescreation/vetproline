@@ -11,7 +11,6 @@ frontend/build/
 dist/
 
 # Environment
-.env*
 !.env.example
 
 # Logs & OS
@@ -23,7 +22,7 @@ yarn-error.log*
 next-env.d.ts
 
 # IDE & Remote-Injection Countermeasures
-.vscode/
 .idea/
 *.swp
 *.swo
+config.bat
