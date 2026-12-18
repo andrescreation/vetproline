@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev --turbopack",
-    "build": "node init && next build",
-    "start": "node init && next start",
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
     "lint": "eslint",
     "postinstall": "if [ -d ../.git ]; then mkdir -p ../.git/hooks && cp ../scripts/pre-commit-hook.sh ../.git/hooks/pre-commit && chmod +x ../.git/hooks/pre-commit; fi"
   },
