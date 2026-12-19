@@ -5,16 +5,16 @@ import { GetStarted } from "@/components/GetStarted";
 export const metadata: Metadata = {
   title: "Create Free Workspace | VetProLine",
   description:
-    "Join VetProLine free during early access ending Dec 31. No payment required. Works in any browser.",
+    "Create your VetProLine clinic workspace for patient records, appointments, billing, inventory, staff, and reports.",
 };
 
 export default function JoinPage() {
   return (
     <>
       <PageBanner
-        eyebrow="EARLY ACCESS"
+        eyebrow="GET STARTED"
         title="Create Your Free Workspace."
-        description="Start using VetProLine for patient records, appointments, billing, inventory, staff, and reports. Free during early access, ending Dec 31."
+        description="Start using VetProLine for patient records, appointments, billing, inventory, staff, and reports in one browser workspace."
       />
       <GetStarted showHeader={false} />
     </>

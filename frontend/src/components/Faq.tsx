@@ -10,9 +10,7 @@ import { cn } from "@/lib/utils";
  * Keyboard-accessible single-open FAQ accordion with animated plus/minus icon rotation.
  */
 export function Faq() {
-  const [openId, setOpenId] = useState<string | null>(
-    FAQ_SECTION.items[0]?.id ?? null
-  );
+  const [openId, setOpenId] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const toggleItem = (id: string) => {
@@ -33,14 +31,17 @@ export function Faq() {
           headingId="faq-heading"
         />
 
-        <div className="mx-auto mt-12 max-w-3xl divide-y divide-border-soft rounded-[18px] border border-border-soft bg-white shadow-[var(--shadow-soft)]">
+        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
           {FAQ_SECTION.items.map((item) => {
             const isOpen = openId === item.id;
             const buttonId = `faq-trigger-${item.id}`;
             const panelId = `faq-panel-${item.id}`;
 
             return (
-              <div key={item.id}>
+              <div
+                key={item.id}
+                className="rounded-[18px] border border-border-soft bg-white shadow-[var(--shadow-soft)]"
+              >
                 <h3>
                   <button
                     id={buttonId}

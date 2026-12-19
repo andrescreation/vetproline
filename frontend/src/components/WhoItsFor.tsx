@@ -86,6 +86,7 @@ export function WhoItsFor() {
           title={WHO_ITS_FOR_SECTION.title}
           actionLabel={WHO_ITS_FOR_SECTION.actionLabel}
           actionHref={WHO_ITS_FOR_SECTION.actionHref}
+          align="center"
           headingId="who-its-for-heading"
         />
 

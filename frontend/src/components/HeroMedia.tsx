@@ -44,6 +44,8 @@ export function HeroMedia({
           muted
           loop
           playsInline
+          preload="auto"
+          disablePictureInPicture
           poster={poster}
           aria-hidden="true"
           className="h-full w-full object-cover object-[72%_25%] md:object-right"

@@ -31,17 +31,23 @@ export function SectionHeading({
   const isCentered = align === "center";
   const isDark = theme === "dark";
 
+  const hasAction = Boolean(actionLabel && actionHref);
+
   return (
     <div
       className={cn(
         "flex flex-col gap-4",
-        !isCentered && actionLabel && actionHref
+        !isCentered && hasAction
           ? "md:flex-row md:items-end md:justify-between"
+          : "",
+        isCentered && hasAction
+          ? "md:grid md:grid-cols-3 md:items-end"
           : "",
         isCentered ? "items-center text-center" : "items-start text-left",
         className
       )}
     >
+      {isCentered && hasAction ? <div className="hidden md:block" aria-hidden="true" /> : null}
       <div className={cn("max-w-2xl", isCentered && "mx-auto")}>
         <p
           className={cn(
@@ -77,6 +83,7 @@ export function SectionHeading({
           href={actionHref}
           className={cn(
             "group inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap transition-colors",
+            isCentered && "md:justify-self-end",
             isDark
               ? "text-cyan-400 hover:text-white"
               : "text-teal-600 hover:text-teal-700"

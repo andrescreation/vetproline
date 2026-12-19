@@ -44,7 +44,7 @@ export default function FeaturesPage() {
       <PageBanner
         eyebrow="WHAT VETPROLINE DOES"
         title="Everything Your Clinic Needs In One Place."
-        description="One secure browser workspace for patient records, appointments, procedures, billing, inventory, staff, and reports. Free during early access, ending Dec 31."
+        description="One secure browser workspace for patient records, appointments, procedures, billing, inventory, staff, and reports."
         actions={
           <Button
             href="/join"

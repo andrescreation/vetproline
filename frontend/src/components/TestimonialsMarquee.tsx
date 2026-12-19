@@ -88,19 +88,28 @@ function MarqueeRow({
 }) {
   const trackClass =
     direction === "left" ? "marquee-track-left" : "marquee-track-right";
+  const repeatedItems = [
+    ...items.map((item, idx) => ({ item, copy: `a-${idx}` })),
+    ...items.map((item, idx) => ({ item, copy: `b-${idx}` })),
+    ...items.map((item, idx) => ({ item, copy: `c-${idx}` })),
+  ];
 
   return (
     <div className="overflow-hidden py-1">
       <div className={cn("flex w-max", trackClass)}>
         <div className="flex shrink-0 gap-5 pr-5">
-          {items.map((item) => (
-            <TestimonialCard key={item.id} item={item} />
+          {repeatedItems.map(({ item, copy }) => (
+            <TestimonialCard
+              key={`${item.id}-${copy}`}
+              item={item}
+              isDuplicate={copy !== "a-0" && !copy.startsWith("a-")}
+            />
           ))}
         </div>
         <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
-          {items.map((item) => (
+          {repeatedItems.map(({ item, copy }) => (
             <TestimonialCard
-              key={`${item.id}-dup`}
+              key={`${item.id}-dup-${copy}`}
               item={item}
               isDuplicate
             />

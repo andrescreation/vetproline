@@ -17,6 +17,7 @@
 11. `seo-technical-foundation` — Metadata, Open Graph, `robots.txt`, `sitemap.xml`, `llms.txt`.
 12. `e2e-task-verification` — Empirical build, lint, typecheck, visual QA, and responsive checks after every phase.
 13. `post-task-verification-and-reporting` — Structured checkmark verification report after every phase.
+14. `anti-slop-ui-and-layout-discipline` — 1in desktop margins, unstretched box proportions, layout uniformity, zero glows/emojis/Sparkles, custom dropdowns, zero repetition, and mobile compactness.
 
 ## Discarded / Deferred Skills (Until `/backend` Phase)
 

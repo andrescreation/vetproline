@@ -19,10 +19,7 @@ export default function TermsPage() {
 
       <section className="bg-bg-soft py-16 md:py-22">
         <div className="container-vet">
-          <div className="mx-auto max-w-3xl space-y-8 rounded-[22px] border border-border-soft bg-white p-7 shadow-[var(--shadow-card)] sm:p-10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink-500">
-              Last Updated: December 2026
-            </p>
+          <div className="grid grid-cols-1 gap-8 rounded-[22px] border border-border-soft bg-white p-7 shadow-[var(--shadow-card)] sm:p-10 md:grid-cols-2">
 
             <div className="space-y-3">
               <h2 className="font-display text-xl font-bold text-ink-900">
