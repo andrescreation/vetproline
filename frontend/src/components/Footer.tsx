@@ -77,7 +77,7 @@ export function Footer() {
     <footer className="bg-navy-950 text-white border-t border-white/10">
       <div className="container-vet py-14 md:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <Link
               href="/"
               className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
@@ -95,148 +95,146 @@ export function Footer() {
               {SITE_BRAND.tagline}
             </p>
 
-            {activeSocials.length > 0 ? (
-              <div className="mt-6 flex items-center gap-3">
-                {activeSocials.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-navy-900/70 text-white/80 transition-colors hover:border-cyan-400 hover:bg-navy-800 hover:text-cyan-400"
+            <div className="mt-8 max-w-xs">
+              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+                {FOOTER_NEWSLETTER.heading}
+              </h3>
+              <p className="mt-2 text-sm text-white/75">
+                {FOOTER_NEWSLETTER.description}
+              </p>
+
+              <form
+                onSubmit={handleSubmit(onSubmit)}
+                noValidate
+                className="mt-5"
+              >
+                <div className="flex items-center rounded-full border border-white/15 bg-navy-900/90 p-1 focus-within:border-cyan-400">
+                  <label htmlFor="footer-early-access-email" className="sr-only">
+                    Email address for early access updates
+                  </label>
+                  <input
+                    id="footer-early-access-email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder={FOOTER_NEWSLETTER.placeholder}
+                    aria-invalid={errors.email ? "true" : "false"}
+                    aria-describedby={
+                      errors.email ? "footer-email-error" : undefined
+                    }
+                    {...register("email")}
+                    className="min-w-0 flex-1 bg-transparent px-3.5 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-label={FOOTER_NEWSLETTER.submitLabel}
+                    className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-amber-500 text-navy-950 transition-colors hover:bg-amber-400 disabled:opacity-50"
                   >
-                    <SocialIcon id={item.id} />
-                  </a>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                {errors.email ? (
+                  <p
+                    id="footer-email-error"
+                    role="alert"
+                    className="mt-2 text-xs text-amber-400"
+                  >
+                    {errors.email.message}
+                  </p>
+                ) : null}
+
+                {submittedEmail && !errors.email ? (
+                  <p
+                    role="status"
+                    className="mt-2 flex items-center gap-1.5 text-xs text-cyan-400"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Thanks! Updates preview recorded for {submittedEmail}.
+                    </span>
+                  </p>
+                ) : null}
+              </form>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4 sm:gap-8 lg:col-span-6 lg:col-start-7">
+            <div>
+              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+                Quick Links
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_QUICK_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/75 transition-colors hover:text-cyan-400"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
                 ))}
-              </div>
-            ) : null}
-          </div>
+              </ul>
+            </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold tracking-wide text-white">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {FOOTER_QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/75 transition-colors hover:text-cyan-400"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold tracking-wide text-white">
-              Features
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {FOOTER_FEATURE_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/75 transition-colors hover:text-cyan-400"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-4">
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-1 lg:gap-7">
-              <div>
-                <h3 className="font-display text-sm font-bold tracking-wide text-white">
-                  Company
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-                  {FOOTER_COMPANY_LINKS.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-white/75 transition-colors hover:text-cyan-400"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-display text-sm font-bold tracking-wide text-white">
-                  {FOOTER_NEWSLETTER.heading}
-                </h3>
-                <p className="mt-2 text-sm text-white/75">
-                  {FOOTER_NEWSLETTER.description}
-                </p>
-
-                <form
-                  onSubmit={handleSubmit(onSubmit)}
-                  noValidate
-                  className="mt-4"
-                >
-                  <div className="flex items-center rounded-full border border-white/15 bg-navy-900/90 p-1 focus-within:border-cyan-400">
-                    <label htmlFor="footer-early-access-email" className="sr-only">
-                      Email address for early access updates
-                    </label>
-                    <input
-                      id="footer-early-access-email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder={FOOTER_NEWSLETTER.placeholder}
-                      aria-invalid={errors.email ? "true" : "false"}
-                      aria-describedby={
-                        errors.email ? "footer-email-error" : undefined
-                      }
-                      {...register("email")}
-                      className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-white placeholder:text-white/50 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      aria-label={FOOTER_NEWSLETTER.submitLabel}
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-500 text-navy-950 transition-colors hover:bg-amber-400 disabled:opacity-50 cursor-pointer"
+            <div>
+              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+                Features
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_FEATURE_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/75 transition-colors hover:text-cyan-400"
                     >
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                  {errors.email ? (
-                    <p
-                      id="footer-email-error"
-                      role="alert"
-                      className="mt-2 text-xs text-amber-400"
+            <div>
+              <h3 className="font-display text-sm font-bold tracking-wide text-white">
+                Company
+              </h3>
+              <ul className="mt-4 space-y-2.5">
+                {FOOTER_COMPANY_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/75 transition-colors hover:text-cyan-400"
                     >
-                      {errors.email.message}
-                    </p>
-                  ) : null}
-
-                  {submittedEmail && !errors.email ? (
-                    <p
-                      role="status"
-                      className="mt-2 flex items-center gap-1.5 text-xs text-cyan-400"
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        Thanks! Updates preview recorded for {submittedEmail}.
-                      </span>
-                    </p>
-                  ) : null}
-                </form>
-              </div>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/65">{SITE_BRAND.copyright}</p>
+
+          {activeSocials.length > 0 ? (
+            <div className="flex items-center gap-3">
+              {activeSocials.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-navy-900/70 text-white/80 transition-colors hover:border-cyan-400 hover:bg-navy-800 hover:text-cyan-400"
+                >
+                  <SocialIcon id={item.id} />
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </footer>

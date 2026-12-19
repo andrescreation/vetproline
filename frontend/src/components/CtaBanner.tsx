@@ -41,9 +41,9 @@ export function CtaBanner() {
           {/* Subtle low-opacity background shield-paw detail */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 right-8 opacity-[0.05] text-cyan-400 md:right-16"
+            className="pointer-events-none absolute -bottom-16 -right-10 text-cyan-400 opacity-[0.06] md:-top-10 md:bottom-auto md:right-16"
           >
-            <ShieldPawIcon className="h-64 w-64" />
+            <ShieldPawIcon className="h-56 w-56 md:h-64 md:w-64" />
           </div>
 
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">

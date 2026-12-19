@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  Check,
   CheckCircle2,
+  ChevronDown,
+  Clock,
   CreditCard,
   Monitor,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import {
   GET_STARTED_SECTION,
@@ -24,8 +26,8 @@ import { cn } from "@/lib/utils";
 function GetStartedIcon({ icon }: { icon: GetStartedFaqItem["icon"] }) {
   const iconClass = "h-5 w-5 text-teal-600";
   switch (icon) {
-    case "sparkles":
-      return <Sparkles className={iconClass} aria-hidden="true" />;
+    case "clock":
+      return <Clock className={iconClass} aria-hidden="true" />;
     case "credit-card":
       return <CreditCard className={iconClass} aria-hidden="true" />;
     case "monitor":
@@ -48,15 +50,17 @@ export function GetStarted({ showHeader = true }: GetStartedProps) {
   const [submittedData, setSubmittedData] = useState<GetStartedInput | null>(
     null
   );
-  const [openFaqId, setOpenFaqId] = useState<string | null>(
-    GET_STARTED_SECTION.rightPanelItems[0]?.id ?? null
-  );
+  const [openFaqId, setOpenFaqId] = useState<string | null>(null);
+  const [countryOpen, setCountryOpen] = useState(false);
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const {
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<GetStartedInput>({
     resolver: zodResolver(getStartedSchema),
@@ -68,6 +72,34 @@ export function GetStarted({ showHeader = true }: GetStartedProps) {
       country: "Nigeria",
     },
   });
+
+  const selectedCountry = watch("country");
+
+  useEffect(() => {
+    if (!countryOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        countryDropdownRef.current &&
+        !countryDropdownRef.current.contains(event.target as Node)
+      ) {
+        setCountryOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setCountryOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [countryOpen]);
 
   const onSubmit = (data: GetStartedInput) => {
     // Prototype-only handler: validated & XSS-sanitized payload ready for future API integration.
@@ -278,32 +310,95 @@ export function GetStarted({ showHeader = true }: GetStartedProps) {
                     ) : null}
                   </div>
 
-                  <div>
+                  <div ref={countryDropdownRef} className="relative">
                     <label
-                      htmlFor="get-started-country"
+                      htmlFor="get-started-country-trigger"
                       className="block text-sm font-semibold text-ink-900"
                     >
                       Country
                     </label>
-                    <select
-                      id="get-started-country"
-                      autoComplete="country-name"
+                    <input type="hidden" {...register("country")} />
+                    <button
+                      id="get-started-country-trigger"
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded={countryOpen}
+                      aria-controls="get-started-country-listbox"
                       aria-invalid={errors.country ? "true" : "false"}
-                      aria-describedby={
-                        errors.country ? "error-country" : undefined
-                      }
-                      {...register("country")}
+                      onClick={() => setCountryOpen((prev) => !prev)}
                       className={cn(
                         inputBaseClass,
+                        "flex cursor-pointer items-center justify-between text-left",
+                        countryOpen && "border-teal-500 ring-2 ring-teal-500/20",
                         errors.country && "border-amber-500"
                       )}
                     >
-                      {GET_STARTED_SECTION.countries.map((country) => (
-                        <option key={country} value={country}>
-                          {country}
-                        </option>
-                      ))}
-                    </select>
+                      <span className="truncate text-ink-900">
+                        {selectedCountry || "Select country"}
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-ink-500 transition-transform duration-200",
+                          countryOpen && "rotate-180 text-teal-600"
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <AnimatePresence>
+                      {countryOpen ? (
+                        <motion.ul
+                          id="get-started-country-listbox"
+                          role="listbox"
+                          aria-label="Country"
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { opacity: 0, y: -4 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{ duration: 0.16, ease: "easeOut" }}
+                          className="absolute right-0 left-0 z-30 mt-2 max-h-60 overflow-y-auto rounded-xl border border-border-soft bg-white p-1.5 shadow-[var(--shadow-card)]"
+                        >
+                          {GET_STARTED_SECTION.countries.map((country) => {
+                            const isSelected = selectedCountry === country;
+                            return (
+                              <li key={country} role="option" aria-selected={isSelected}>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setValue("country", country, {
+                                      shouldValidate: true,
+                                    });
+                                    setCountryOpen(false);
+                                  }}
+                                  className={cn(
+                                    "flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors",
+                                    isSelected
+                                      ? "bg-bg-mist font-semibold text-teal-700"
+                                      : "text-ink-900 hover:bg-bg-soft"
+                                  )}
+                                >
+                                  <span>{country}</span>
+                                  {isSelected ? (
+                                    <Check
+                                      className="h-4 w-4 shrink-0 text-teal-600"
+                                      aria-hidden="true"
+                                    />
+                                  ) : null}
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </motion.ul>
+                      ) : null}
+                    </AnimatePresence>
+
                     {errors.country ? (
                       <p
                         id="error-country"
@@ -316,7 +411,7 @@ export function GetStarted({ showHeader = true }: GetStartedProps) {
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-7">
                   <Button
                     type="submit"
                     variant="primary"
@@ -329,9 +424,6 @@ export function GetStarted({ showHeader = true }: GetStartedProps) {
                   >
                     {GET_STARTED_SECTION.submitLabel}
                   </Button>
-                  <p className="text-xs text-ink-500">
-                    Free during early access, ends Dec 31.
-                  </p>
                 </div>
               </form>
             )}

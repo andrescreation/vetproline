@@ -28,7 +28,7 @@ export type ButtonProps = ActionButtonProps | LinkButtonProps;
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-amber-500 text-navy-950 hover:bg-amber-400 shadow-[0_8px_24px_-6px_rgba(246,166,9,0.45)] hover:-translate-y-0.5 active:translate-y-0",
+    "bg-amber-500 text-navy-950 hover:bg-amber-400 hover:-translate-y-0.5 active:translate-y-0",
   secondary:
     "border border-white/40 bg-transparent text-white hover:bg-white/10 hover:border-white/70",
   outline:

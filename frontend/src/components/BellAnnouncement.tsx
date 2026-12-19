@@ -28,7 +28,7 @@ export function BellAnnouncement({
 
     const interval = window.setInterval(() => {
       setRingCycle((prev) => prev + 1);
-    }, 9000);
+    }, 5000);
 
     return () => window.clearInterval(interval);
   }, [prefersReducedMotion]);
@@ -124,14 +124,15 @@ export function BellAnnouncement({
         </motion.svg>
       </span>
 
-      {/* Visual text emerges from the right of the bell right after the initial jingle */}
+      {/* Visual text fans out from the right of the bell on every ring cycle */}
       <motion.span
+        key={`text-${ringCycle}`}
         aria-hidden="true"
-        initial={{ opacity: 0, x: -12, clipPath: "inset(0 100% 0 0)" }}
+        initial={{ opacity: 0, x: -16, clipPath: "inset(0 100% 0 0)" }}
         animate={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }}
         transition={{
-          delay: 0.55,
-          duration: 0.55,
+          delay: 0.25,
+          duration: 0.6,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="text-sm font-semibold tracking-wide text-amber-400 sm:text-base"

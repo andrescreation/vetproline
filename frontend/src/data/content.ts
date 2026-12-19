@@ -265,10 +265,10 @@ export const HOW_IT_WORKS_SECTION = {
 } as const;
 
 export const HEADER_NAV_LINKS: NavLinkItem[] = [
+  { label: "Home", href: "/" },
   { label: "Features", href: "/features" },
   { label: "Who It's For", href: "/who-its-for" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "FAQ", href: "/faq" },
+  { label: "How It Works", href: "/how-it-works" },
   { label: "Login", href: "/login" },
 ];
 
@@ -276,8 +276,9 @@ export const FOOTER_QUICK_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Features", href: "/features" },
   { label: "Who It's For", href: "/who-its-for" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "FAQ", href: "/faq" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Login", href: "/login" },
 ];
 
@@ -346,72 +347,72 @@ export interface TestimonialItem {
 // TODO: Confirm/replace prototype testimonials with client-approved quotes and photos before public launch
 export const TESTIMONIALS_SECTION = {
   eyebrow: "TESTIMONIALS",
-  title: "What Clinic Teams Say",
+  title: "What Our Clients Say",
   topRow: [
     {
-      id: "alli-oluwaseun",
-      quote: "Patient records are finally in one place.",
-      name: "Dr Alli Oluwaseun",
-      initials: "AO",
-      role: "ALLISMIC VET WORLD",
+      id: "funke-balogun",
+      quote: "Booking my dog's checkup took less than a minute.",
+      name: "Funke Balogun",
+      initials: "FB",
+      role: "Dog Owner, Lagos",
       avatarTone: "teal",
     },
     {
       id: "chidinma-okafor",
-      quote: "Appointments and follow-ups are much easier.",
+      quote: "I got our vaccination records right away without waiting.",
       name: "Chidinma Okafor",
       initials: "CO",
-      role: "Reception Lead, Paws & Claws Vet Clinic",
+      role: "Pet Parent, Abuja",
       avatarTone: "amber",
     },
     {
       id: "tunde-adeyemi",
-      quote: "Billing and invoices take minutes now.",
-      name: "Dr. Tunde Adeyemi",
+      quote: "Check-in and billing were smooth from start to finish.",
+      name: "Tunde Adeyemi",
       initials: "TA",
-      role: "Lead Vet, Lekki Companion Care",
+      role: "Dog Owner, Lekki",
       avatarTone: "teal",
     },
     {
       id: "amara-nwosu",
-      quote: "I can check the clinic from anywhere.",
+      quote: "Every vet we saw already knew my cat's full history.",
       name: "Amara Nwosu",
       initials: "AN",
-      role: "Practice Manager, Savannah Vet Hospital",
+      role: "Cat Owner, Enugu",
       avatarTone: "amber",
     },
   ] satisfies TestimonialItem[],
   bottomRow: [
     {
       id: "samuel-mensah",
-      quote: "Our team sees the same patient history.",
-      name: "Dr. Samuel Mensah",
+      quote: "Follow-up reminders kept our puppy right on schedule.",
+      name: "Samuel Mensah",
       initials: "SM",
-      role: "Multi-Vet Clinic, Accra Pet Care",
+      role: "Pet Parent, Accra",
       avatarTone: "amber",
     },
     {
       id: "kemi-adebayo",
-      quote: "Inventory alerts help us restock early.",
+      quote: "No more waiting at reception while they search for files.",
       name: "Kemi Adebayo",
       initials: "KA",
-      role: "Operations Manager, Victoria Island Vet",
+      role: "Cat Owner, Victoria Island",
       avatarTone: "teal",
     },
     {
       id: "ibrahim-musa",
-      quote: "Daily reports show clinic performance clearly.",
-      name: "Dr. Ibrahim Musa",
+      quote: "Clear invoices and treatment summaries after every visit.",
+      name: "Ibrahim Musa",
       initials: "IM",
-      role: "Clinic Owner, Abuja Animal Wellness",
+      role: "Dog Owner, Kano",
       avatarTone: "amber",
     },
     {
       id: "grace-eze",
-      quote: "Less paperwork, more time with patients.",
+      quote: "The clinic feels calm, organized, and focused on our pets.",
       name: "Grace Eze",
       initials: "GE",
-      role: "Veterinary Nurse, Greenfield Vet Centre",
+      role: "Pet Parent, Port Harcourt",
       avatarTone: "teal",
     },
   ] satisfies TestimonialItem[],
@@ -459,9 +460,9 @@ export const FAQ_SECTION = {
     },
     {
       id: "early-access-include",
-      question: "What does early access include?",
+      question: "What does my workspace include?",
       answer:
-        "During early access you can create a free workspace with no payment required. Early access ends Dec 31, and the VetProLine team will confirm the next steps with you.",
+        "Your clinic workspace includes patient records, appointments, billing and invoicing, inventory tracking, staff coordination, and daily performance reports.",
     },
   ] satisfies FaqItem[],
 } as const;
@@ -478,14 +479,13 @@ export interface GetStartedFaqItem {
   title: string;
   summary: string;
   details: string;
-  icon: "sparkles" | "credit-card" | "monitor" | "shield";
+  icon: "clock" | "credit-card" | "monitor" | "shield";
 }
 
 export const GET_STARTED_SECTION = {
   eyebrow: "GET STARTED",
   title: "Create Your Free Workspace.",
-  subtitle:
-    "Set up your veterinary clinic workspace in minutes. Free during early access, ending Dec 31.",
+  subtitle: "Set up your veterinary clinic workspace in minutes.",
   submitLabel: "Create Free Workspace",
   countries: [
     "Nigeria",
@@ -502,19 +502,19 @@ export const GET_STARTED_SECTION = {
   rightPanelHeading: "FAQ",
   rightPanelItems: [
     {
-      id: "free-early-access",
-      title: "Free during early access",
-      summary: "Start today at no cost.",
+      id: "ready-in-minutes",
+      title: "Ready in under two minutes",
+      summary: "No IT setup or installation required.",
       details:
-        "Create your clinic workspace and explore patient records, appointments, billing, inventory, staff, and reports free of charge during early access ending Dec 31.",
-      icon: "sparkles",
+        "Register your practice details and open your dedicated clinic workspace straight from your browser with patient records, appointments, billing, inventory, staff, and reports ready to use.",
+      icon: "clock",
     },
     {
       id: "no-payment-required",
       title: "No payment required",
       summary: "No card needed to begin.",
       details:
-        "You do not need to enter a debit or credit card to register your clinic workspace. Before early access concludes on Dec 31, the VetProLine team will confirm next steps with you.",
+        "You do not need to enter a debit or credit card to register your clinic workspace. Create your account and start organizing your clinic right away.",
       icon: "credit-card",
     },
     {
@@ -684,7 +684,7 @@ export const WHO_ITS_FOR_DETAILS: WhoItsForDetailItem[] = [
     title: "Clinic Owners",
     summary: "Clear oversight of operations and performance.",
     description:
-      "Stay connected to clinic performance from anywhere—reviewing daily patient activity, billing summaries, and team workflows from any browser.",
+      "Stay connected to clinic performance from anywhere, reviewing daily patient activity, billing summaries, and team workflows from any browser.",
     benefits: [
       "Remote browser access from desktop, tablet, or phone",
       "Clear daily and periodic operational reports",

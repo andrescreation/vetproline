@@ -20,10 +20,10 @@ interface HeroProps {
  * signature BellAnnouncement, staggered entrance, and primary/secondary CTAs.
  */
 export function Hero({
-  mediaMode = "image",
-  mp4Src,
+  mediaMode = "video",
+  mp4Src = "/assets/vetproline/02-hero-vet.mp4",
   webmSrc,
-  poster,
+  poster = HERO_CONTENT.imageSrc,
 }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -53,7 +53,7 @@ export function Hero({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-navy-950 pt-14 pb-24 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-36"
+      className="relative isolate flex min-h-[680px] items-center overflow-hidden bg-navy-950 pt-20 pb-40 sm:min-h-[720px] sm:pt-28 sm:pb-48 lg:min-h-[780px] lg:pt-32 lg:pb-64"
     >
       <HeroMedia
         mode={mediaMode}

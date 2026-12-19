@@ -6,9 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   Globe,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/validation";
 import { PageBanner } from "@/components/ui/PageBanner";
@@ -262,15 +262,15 @@ export default function ContactPage() {
 
               <div className="flex items-start gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-bg-mist text-teal-600">
-                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  <Clock className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="font-display text-sm font-bold text-ink-900">
-                    Free Early Access
+                    24/7 Browser Access
                   </h3>
                   <p className="mt-1 text-sm text-ink-600">
-                    Create your clinic workspace at no cost during early access,
-                    ending Dec 31. No payment required.
+                    Open your clinic workspace from any desktop, tablet, or
+                    mobile browser with zero local installs.
                   </p>
                 </div>
               </div>
